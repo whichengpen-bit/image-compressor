@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Image Compressor - No Upload | Football Data Picks</title>
+<meta name="description" content="Compress images in your browser. No upload, no signup, free.">
+<style>body{font-family:system-ui;background:#0b0b0f;color:#eee;margin:0;padding:20px}main{max-width:560px;margin:auto}h1{font-size:26px}input,button{width:100%;padding:14px;margin:10px 0;border-radius:12px;border:1px solid #333;background:#17171d;color:#fff;font-size:17px}button{background:#ff5a5a;border:0}img{max-width:100%;border-radius:12px;margin-top:12px}p{color:#bbb}</style></head>
+<body><main><h1>Image Compressor</h1><p>Pick an image, it compresses right in your browser. Nothing is uploaded.</p>
+<input type="file" id="file" accept="image/*">
+<label>Quality <span id="qv">70</span>%</label><input type="range" id="q" min="10" max="95" value="70">
+<button id="go">Compress & Download</button><p id="info"></p><img id="prev"></main>
+<script>
+const $=id=>document.getElementById(id);let img=new Image(),name='image';
+$('q').oninput=()=>$('qv').textContent=$('q').value;
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;name=f.name.replace(/\.[^.]+$/,'');img.src=URL.createObjectURL(f);$('prev').src=img.src;$('info').textContent='Original: '+(f.size/1024).toFixed(0)+' KB'};
+$('go').onclick=()=>{if(!img.src)return;const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext('2d').drawImage(img,0,0);c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name+'-compressed.jpg';a.click();$('info').textContent='Compressed: '+(b.size/1024).toFixed(0)+' KB'},'image/jpeg',$('q').value/100)};
+</script></body></html>
